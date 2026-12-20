@@ -27,6 +27,7 @@ const RELATIONSHIP_FIELDS: &[&str] = &[
     "symbiontIndividual::symbiontID",
     "personnelList::personnelUuid",
     "personnelList::projectUuid",
+    "preparationHistory::specimenUuid",
     "siteAssociatedData::associatedDataId",
     "siteAssociatedData::siteId",
     "site::geographyId",
@@ -109,6 +110,10 @@ const UNMAPPED_FIELDS: &[&str] = &[
     "personnel::phone",
     "personnel::photoPath",
     "personnel::role",
+    "preparationHistory::id",
+    "preparationHistory::preparationDate",
+    "preparationHistory::preparationMethod",
+    "preparationHistory::preparationNotes",
     "project::accession",
     "project::catalogNumberPrefix",
     "project::catalogNumberSuffix",
@@ -152,7 +157,7 @@ enum MappingStatus {
 }
 
 #[test]
-fn every_schema_v26_field_has_an_explicit_darwin_core_status() {
+fn every_schema_v27_field_has_an_explicit_darwin_core_status() {
     let schema_fields = schema_fields();
     let mut unclassified = Vec::new();
 
@@ -208,7 +213,7 @@ fn status_for(source: &str) -> Option<MappingStatus> {
 fn schema_fields() -> BTreeSet<String> {
     let dialect = GenericDialect {};
     let statements = Parser::parse_sql(&dialect, &create_table_statements(SCHEMA))
-        .expect("schema v26 should parse as SQL");
+        .expect("schema v27 should parse as SQL");
     let mut fields = BTreeSet::new();
 
     for statement in statements {
