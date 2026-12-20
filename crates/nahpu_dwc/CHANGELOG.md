@@ -5,6 +5,13 @@
 - Classify the NAHPU schema v27 `preparationHistory` table in the schema
   audit. Its preparation date, method, and notes are not exported to Darwin
   Core yet.
+- Map the schema v27 `coordinate::minimumDepthInMeters` and
+  `coordinate::maximumDepthInMeters` to `dwc:minimumDepthInMeters` and
+  `dwc:maximumDepthInMeters`, and register both terms for the Occurrence and
+  Data Package event tables. Fold `siteAttribute::microhabitat` into
+  `dwc:habitat`. The dredge or transect end position,
+  `coordinate::endDecimalLatitude` and `coordinate::endDecimalLongitude`, is
+  classified as unmapped.
 - Release as 0.9.0. Depend on `nahpu_db` 0.7.0 and `nahpu_archive` 0.3.2.
 - Update `quick-xml` to 0.42 and the `sqlparser` dev dependency to 0.63.
 - Align the mapper with NAHPU schema v23. Map ichthyology `fishAttribute` lot

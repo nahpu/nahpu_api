@@ -317,7 +317,9 @@ impl DwcMapper {
             "municipality" => Some("dwc:municipality"),
             "locality" => Some("dwc:verbatimLocality"),
             "remark" => Some("dwc:locationRemarks"),
-            "habitatType" | "habitatCondition" | "habitatDescription" => Some("dwc:habitat"),
+            "habitatType" | "microhabitat" | "habitatCondition" | "habitatDescription" => {
+                Some("dwc:habitat")
+            }
             _ => None,
         }
     }
@@ -342,7 +344,9 @@ impl DwcMapper {
     fn map_site_attribute_column(column_name: &str) -> Option<&'static str> {
         match column_name {
             "siteID" | "siteId" => Some("dwc:locationID"),
-            "habitatType" | "habitatCondition" | "habitatDescription" => Some("dwc:habitat"),
+            "habitatType" | "microhabitat" | "habitatCondition" | "habitatDescription" => {
+                Some("dwc:habitat")
+            }
             _ => None,
         }
     }
@@ -368,6 +372,8 @@ impl DwcMapper {
             "verbatimCoordinates" => Some("dwc:verbatimCoordinates"),
             "verbatimCoordinateSystem" => Some("dwc:verbatimCoordinateSystem"),
             "elevationInMeter" => Some("dwc:minimumElevationInMeters"),
+            "minimumDepthInMeters" => Some("dwc:minimumDepthInMeters"),
+            "maximumDepthInMeters" => Some("dwc:maximumDepthInMeters"),
             "datum" => Some("dwc:geodeticDatum"),
             "uncertaintyInMeters" => Some("dwc:coordinateUncertaintyInMeters"),
             "notes" => Some("dwc:georeferenceRemarks"),
@@ -727,9 +733,12 @@ mod tests {
             "geography::municipality",
             "geography::locality",
             "siteAttribute::habitatType",
+            "siteAttribute::microhabitat",
             "coordinate::decimalLatitude",
             "coordinate::decimalLongitude",
             "coordinate::elevationInMeter",
+            "coordinate::minimumDepthInMeters",
+            "coordinate::maximumDepthInMeters",
             "coordinate::datum",
             "coordinate::uncertaintyInMeters",
             "coordinate::verbatimLatitude",

@@ -68,6 +68,8 @@ const UNMAPPED_FIELDS: &[&str] = &[
     "collMethod::id",
     "collMethod::size",
     "collPersonnel::id",
+    "coordinate::endDecimalLatitude",
+    "coordinate::endDecimalLongitude",
     "coordinate::gpsUnit",
     "coordinate::id",
     "fishAttribute::isAutoRange",
